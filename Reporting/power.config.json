@@ -1,0 +1,67 @@
+{
+  "appId": "",
+  "appDisplayName": "Reporting",
+  "description": null,
+  "environmentId": "b362f8e5-e82f-eee7-ae25-18ede756c303",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "logoPath": "Default",
+  "localAppUrl": "http://localhost:3000/",
+  "region": "prod",
+  "connectionReferences": {
+    "33f8168e-093c-4296-a2d5-423ef46c2cb3": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+      "displayName": "Office 365 Users",
+      "dataSources": [
+        "office365users"
+      ],
+      "dataSets": {}
+    }
+  },
+  "databaseReferences": {
+    "default.cds": {
+      "state": "Configured",
+      "instanceUrl": "https://daisyco.crm.dynamics.com/",
+      "webApiVersion": "v9.0",
+      "dataSources": {
+        "opportunities": {
+          "entitySetName": "opportunities",
+          "logicalName": "opportunity",
+          "isHidden": false
+        },
+        "quotes": {
+          "entitySetName": "quotes",
+          "logicalName": "quote",
+          "isHidden": false
+        },
+        "contacts": {
+          "entitySetName": "contacts",
+          "logicalName": "contact",
+          "isHidden": false
+        },
+        "accounts": {
+          "entitySetName": "accounts",
+          "logicalName": "account",
+          "isHidden": false
+        },
+        "users": {
+          "entitySetName": "systemusers",
+          "logicalName": "systemuser",
+          "isHidden": false
+        },
+        "quotecloseactivities": {
+          "entitySetName": "quotecloses",
+          "logicalName": "quoteclose",
+          "isHidden": false
+        },
+        "opportunitycloseactivities": {
+          "entitySetName": "opportunitycloses",
+          "logicalName": "opportunityclose",
+          "isHidden": false
+        }
+      },
+      "version": "v9.0",
+      "environmentVariableName": ""
+    }
+  }
+}

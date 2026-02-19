@@ -1,0 +1,125 @@
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+It is preconfigured to work with Power Apps Code Apps.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+## AI Report API Contract (Phase 1)
+
+The app now supports a typed `reportSpec` response from `/api/generate-report`.
+
+Preferred response shape:
+
+```json
+{
+  "title": "Pipeline Overview",
+  "description": "Current sales pipeline status",
+  "reportSpec": {
+    "title": "Pipeline Overview",
+    "description": "Current sales pipeline status",
+    "summary": "Top findings for this period",
+    "queries": [
+      {
+        "name": "openOpportunities",
+        "entitySet": "opportunities",
+        "select": ["name", "estimatedvalue", "statuscode"],
+        "filter": "statecode eq 0",
+        "orderBy": "estimatedvalue desc",
+        "top": 25
+      }
+    ],
+    "kpis": [
+      {
+        "label": "Open Opportunities",
+        "queryName": "openOpportunities",
+        "aggregation": "count"
+      }
+    ],
+    "sections": [
+      {
+        "id": "pipeline-table",
+        "title": "Open Opportunities",
+        "kind": "table",
+        "queryName": "openOpportunities",
+        "columns": ["name", "estimatedvalue", "statuscode"]
+      }
+    ]
+  }
+}
+```
+
+Notes:
+
+- `queries[].entitySet` should be a valid Dataverse entity set name (Web API v9.2).
+- When `reportSpec` is present, the app runs Dataverse queries using the signed-in token and renders native report UI.
+- Legacy HTML fallback is still supported via `html` in the API response.
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
